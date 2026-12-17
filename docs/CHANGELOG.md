@@ -2,6 +2,20 @@
 
 Los cambios se agregan al inicio de esta lista. Fechas en formato YYYY-MM-DD.
 
+## 2026-12-17 — TLS en la conexión MySQL de GoDaddy
+
+- Se añadió configuración opcional `DB_SSL` y soporte para CA PEM mediante `DB_SSL_CA` en la conexión compartida de la aplicación y los comandos de base de datos.
+- Se documentó usar TLS en GoDaddy y mantener activa la validación del certificado; no se habilita la recuperación de clave pública sin cifrar.
+- Se aclaró que una base nueva se inicializa con `npm run db:migrate` y `npm run db:seed`, sin importar un volcado local completo.
+- Pendiente probar la conexión contra la base provisionada por GoDaddy; no se aplicaron migraciones ni seed.
+- La documentación oficial del hosting confirma que el MySQL administrado expone variables `DB_*` y que Preview y Publish comparten la base; se actualizó la guía para reflejarlo.
+
+## 2026-12-17 — Proyecto de GoDaddy recreado para destrabar la sincronización
+
+- El usuario eliminó el proyecto anterior de GoDaddy, cuya copia local de `AGENTS.md` impedía Pull from remote, y creó un proyecto nuevo.
+- Queda pendiente verificar que el proyecto nuevo esté enlazado a GitHub `main`, que la vista previa use el último código y que las variables de entorno estén configuradas nuevamente.
+- Se actualizó el estado operativo y los próximos pasos.
+
 ## 2026-12-17 — Diagnóstico del bloqueo de sincronización de GoDaddy
 
 - GoDaddy rechazó Pull from remote porque su copia de trabajo tiene cambios locales sin guardar en `AGENTS.md`.

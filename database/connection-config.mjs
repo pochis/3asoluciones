@@ -8,6 +8,11 @@ export function getDatabaseConfig(env = process.env) {
     throw new Error("DB_PORT debe ser un puerto válido entre 1 y 65535.");
   }
 
+  const ca = env.DB_SSL_CA?.replace(/\\n/g, "\n").trim();
+  const ssl = env.DB_SSL?.trim().toLowerCase() === "true"
+    ? ca ? { ca } : {}
+    : undefined;
+
   return {
     host: env.DB_HOST.trim(),
     port,
@@ -15,6 +20,7 @@ export function getDatabaseConfig(env = process.env) {
     user: env.DB_USER.trim(),
     password: env.DB_PASSWORD,
     charset: "utf8mb4",
+    ...(ssl ? { ssl } : {}),
   };
 }
 

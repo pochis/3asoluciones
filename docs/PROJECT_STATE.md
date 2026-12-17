@@ -36,13 +36,13 @@ Sitio corporativo de 3A Software Solutions para presentar sus soluciones digital
 
 MariaDB local está escuchando en `127.0.0.1:3306` y el usuario creó la base `3asoluciones`. `.env.local` está ignorado por Git y contiene host, puerto, nombre de base y usuario; `DB_PASSWORD` sigue vacío. Una conexión de solo lectura respondió `ER_ACCESS_DENIED_NO_PASSWORD_ERROR`; aún no se aplican migraciones ni seed. El usuario completará la contraseña directamente en `.env.local`.
 
-Para GoDaddy, configurar `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` y `SESSION_SECRET` en cada variante usada (`PREVIEW` y, cuando se publique, `PUBLISH`). La cuenta y contraseña del administrador quedan en MySQL; no se usan variables `ADMIN_*` en ejecución.
+GoDaddy inyecta `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` para su MySQL administrado. Configurar `DB_SSL=true` para TLS y `SESSION_SECRET` para las sesiones; si se requiere una CA privada, usar `DB_SSL_CA` con el PEM de GoDaddy. Preview y Publish comparten la base, por lo que esquema y datos persisten entre variantes. Una base nueva se prepara con `npm run db:migrate` y `npm run db:seed`; no se importa una copia local completa salvo que haya datos reales que conservar.
 
 ## Estado de sincronización y despliegue
 
-- El workspace está conectado al remoto `origin` (`https://github.com/pochis/3asoluciones.git`), en `main`, y quedó limpio tras el commit `d732848` (bandeja administrativa).
-- GoDaddy bloqueó la última sincronización porque su copia local de `AGENTS.md` tiene cambios sin guardar que serían sobrescritos. El administrador de archivos de GoDaddy solo permite leerlo, por lo que no se puede restaurar desde esa interfaz. `AGENTS.md` incluye un bloque que Next.js vuelve a generar durante `next dev`; podría explicar el cambio local.
-- Próximo paso: en GitHub dentro de GoDaddy, revisar si `Push to remote` permite inspeccionar y enviar únicamente el cambio local de `AGENTS.md`. Solo hacerlo si la vista previa confirma que no enviará otros cambios no deseados; luego reintentar Pull from remote para integrar lo que ya está en GitHub. Si no se puede revisar el alcance del push, pedir a soporte de GoDaddy que limpie/restablezca el cambio local de `AGENTS.md` en la copia de la app. No hacer push a ciegas.
+- El workspace está conectado al remoto `origin` (`https://github.com/pochis/3asoluciones.git`), en `main`; el último commit de la app es `d732848` (bandeja administrativa).
+- GoDaddy bloqueó la sincronización porque la copia anterior tenía cambios locales en `AGENTS.md`. El usuario eliminó ese proyecto de GoDaddy y creó uno nuevo para destrabar la sincronización.
+- Pendiente confirmar que el proyecto nuevo quedó enlazado con GitHub `main`, que recibió el último código y que su vista previa funciona. Revisar la acción **Database** de GoDaddy; la plataforma inyecta las cinco variables `DB_*` para su MySQL administrado. Al recrear la app, volver a configurar `DB_SSL=true` y `SESSION_SECRET`.
 - La página de Next estándar que se observó anteriormente corresponde a un build previo, no a la versión corporativa descrita aquí.
 - No se ha publicado la aplicación en un dominio ni se ha confirmado un plan de publicación.
 
@@ -53,14 +53,15 @@ Para GoDaddy, configurar `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWOR
 - `npm run build` y `node --check` de los módulos/scripts Node: completados correctamente.
 - Bandeja con TanStack Table v9: `npm run lint` y `npm run build` completados correctamente.
 - La conexión y aplicación de migraciones siguen pendientes de `DB_PASSWORD` local; se observó `ER_ACCESS_DENIED_NO_PASSWORD_ERROR` en el intento anterior.
+- GoDaddy informó `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` durante la autenticación MySQL. La conexión compartida ahora permite TLS mediante `DB_SSL=true` y CA opcional `DB_SSL_CA`; hay que configurar esas variables en la variante GoDaddy y volver a verificar la conexión.
 - No se ejecutaron pruebas automatizadas.
 
 ## Próximos pasos
 
 1. Completar `DB_PASSWORD` en `.env.local`; ejecutar `npm run db:migrate` y `npm run db:seed` desde una terminal interactiva. El intento de conexión anterior confirmó que la contraseña aún falta.
 2. Probar acceso administrativo, edición de contenido y recepción de solicitudes con MySQL local.
-3. Resolver el cambio local de `AGENTS.md` en GoDaddy, conservar una copia antes de restablecerlo y volver a ejecutar Pull from remote / Update Preview.
-4. Configurar MySQL y `SESSION_SECRET` en la variante `PREVIEW`; ejecutar migraciones y seed en la base de hosting.
+3. Confirmar el enlace del proyecto nuevo de GoDaddy con `main`, actualizar la vista previa y verificar que carga el último código.
+4. Revisar o volver a configurar MySQL y `SESSION_SECRET` en la variante `PREVIEW`; ejecutar migraciones y seed en la base de hosting.
 5. Compartir recursos de marca faltantes y completar textos legales antes de publicar si aplican.
 6. Confirmar el plan de GoDaddy y el dominio antes de preparar publicación.
 7. Añadir proyectos a la sección solo cuando existan casos reales aprobados para publicación.

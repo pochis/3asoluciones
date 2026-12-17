@@ -30,7 +30,7 @@ npm run dev
 
 ## Secretos requeridos
 
-Configura las variables de conexión MySQL y `SESSION_SECRET` en GoDaddy para cada variante que vayas a usar (`PREVIEW` y, cuando publiques, `PUBLISH`). El administrador y su contraseña viven en MySQL; no configures `ADMIN_EMAIL` ni `ADMIN_PASSWORD` como secretos de ejecución.
+GoDaddy proporciona al runtime de la aplicación administrada las variables `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`; revisa la acción **Database** de la aplicación. La vista previa y publicación usan la misma base, así que los cambios de esquema y datos se comparten. Configura `DB_SSL=true` en los secretos de la app para usar TLS y `SESSION_SECRET` para firmar sesiones. El administrador y su contraseña viven en MySQL; no configures `ADMIN_EMAIL` ni `ADMIN_PASSWORD` como secretos de ejecución.
 
 - `SESSION_SECRET`: secreto aleatorio de al menos 32 caracteres para firmar sesiones. Puedes generar uno con `openssl rand -base64 48`.
 
@@ -38,7 +38,11 @@ No guardes los valores reales en Git ni los incluyas en un archivo `.env` versio
 
 ## MySQL
 
-El adaptador usa `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`. Localmente se leen de `.env.local`; en GoDaddy se configuran como variables secretas de la aplicación.
+El adaptador usa `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`. Localmente se leen de `.env.local`; en GoDaddy se configuran como variables de entorno de la aplicación.
+
+En GoDaddy configura `DB_SSL=true` para que la conexión a MySQL use TLS. Si el certificado de la base de datos no está en las autoridades de confianza del sistema, configura `DB_SSL_CA` con el certificado CA PEM proporcionado por GoDaddy. La verificación del certificado permanece activa. En local, omite `DB_SSL` o déjalo en `false` si MariaDB no tiene TLS configurado. No habilites `allowPublicKeyRetrieval` para resolver autenticación sin TLS.
+
+En una base de GoDaddy vacía no hace falta importar manualmente las tablas: `npm run db:migrate` las crea desde `database/migrations/`, y `npm run db:seed` registra el administrador inicial y el correo de contacto. El seed pide la contraseña inicial de forma interactiva. Ejecuta ambos comandos contra la base destino configurada, primero migraciones y luego seed.
 
 Ejecuta `npm run db:migrate` para crear y versionar el esquema; `npm run db:seed` inicializa el administrador. Ejecuta migraciones antes del seed.
 
