@@ -20,6 +20,7 @@ Crear un sitio web personal para conseguir trabajo freelance. El sitio tendrá u
 - GoDaddy Node.js Hosting admite proyectos Next.js y conexión por GitHub o carga ZIP.
 - GoDaddy ofrece una vista previa privada para revisar la app. Publicar en el dominio requiere un plan de GoDaddy que permita publicar aplicaciones; el usuario indicó que actualmente no tiene un plan de hosting.
 - La información de GoDaddy indica que cada aplicación publicada incluye una base MySQL administrada. El esquema debe escribirse para MySQL, no usar PostgreSQL.
+- Los secretos no son una decisión irreversible del wizard: GoDaddy permite administrarlos después desde Settings de la app y mediante su API de Hosting. Se configuran por variante (`PREVIEW` o `PUBLISH`); no hay que inventar secretos para el scaffold inicial.
 - El aviso de VPS que aparece en la cuenta no confirma que haya un VPS contratado.
 - Elegimos North America porque el usuario está en Colombia y se espera atender principalmente Latinoamérica/Estados Unidos. Europa sería preferible si la mayoría de visitantes estuviera allí.
 
@@ -32,6 +33,10 @@ Crear un sitio web personal para conseguir trabajo freelance. El sitio tendrá u
 - Las dependencias quedaron instaladas en `node_modules`; el CLI informó auditoría sin vulnerabilidades.
 - El scaffold se generó en `/private/tmp/3asoluciones-scaffold` y se integró en la raíz. `AGENTS.md` y `docs/` se conservaron y `AGENTS.md` incluye las instrucciones del proyecto y las recomendaciones generadas por Next.js.
 - No se ha conectado GitHub, desplegado la web ni configurado una base de datos.
+- El repositorio ya se sincronizó con GoDaddy desde la rama `main`. La primera compilación falló porque Turbopack intentó enlazarse a un puerto y el entorno devolvió `Permission denied (os error 13)` mientras procesaba `globals.css`.
+- Se preparó localmente una ruta de build con Webpack y Tailwind v4 vía PostCSS, evitando el loader Turbopack que aparece en el error. También se quitaron las fuentes remotas de Google del scaffold para evitar que el build dependa de `fonts.googleapis.com`, y se configuró el idioma inicial del documento en español.
+- La compilación local de producción (`npm run build`) terminó correctamente con Next.js 16.5.3 y Webpack. Estos cambios todavía no están en GitHub ni en GoDaddy: esta carpeta no contiene un repositorio Git ni un remoto configurado.
+- GoDaddy aún debe volver a compilar después de recibir estos cambios. El aviso de la ruta raíz debe revisarse si persiste tras un build correcto.
 - Existe un borrador PostgreSQL antiguo fuera del proyecto en `../supabase/migrations/0001_portfolio.sql`. Fue preparado antes de confirmar GoDaddy/MySQL; no aplicarlo. Si el usuario mantiene esta decisión, reemplazarlo por un esquema MySQL pensado para GoDaddy, después de definir la autenticación y el flujo de imágenes.
 
 ## Pendientes
@@ -42,6 +47,6 @@ Crear un sitio web personal para conseguir trabajo freelance. El sitio tendrá u
 4. Confirmar cómo persistir las imágenes cargadas desde el panel entre despliegues.
 5. Definir nombre, servicios, proyectos, textos, imágenes y canales de contacto reales antes de cerrar el diseño visual.
 6. Preparar el esquema MySQL y acceso a datos del lado servidor.
-7. Conectar el repositorio GitHub cuando el usuario lo haya creado y pida vincularlo.
+7. Llevar los cambios locales de compatibilidad a la rama `main` conectada a GoDaddy y confirmar que la nueva vista previa compila; revisar la ruta raíz si el aviso persiste.
 
 
