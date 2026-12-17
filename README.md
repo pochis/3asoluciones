@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 3A Software Solutions
 
-## Getting Started
+Sitio corporativo de 3A Software Solutions construido con Next.js App Router, React, TypeScript y Tailwind CSS v4.
 
-First, run the development server:
+## Desarrollo local
+
+```bash
+npm install
+```
+
+La app usa MySQL/MariaDB también en local. Completa `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD` en `.env.local`; ese archivo está ignorado por Git. Genera `SESSION_SECRET` ejecutando `openssl rand -base64 48` y guarda el resultado en ese archivo.
+
+Aplica las migraciones y crea el administrador inicial:
+
+```bash
+npm run db:migrate
+npm run db:seed
+```
+
+El seed solicita la contraseña inicial sin mostrarla y guarda su hash en MySQL. El correo del único administrador y de contacto es `andresa58@gmail.com`.
+
+Luego inicia el sitio y abre `http://localhost:3000`:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Panel administrativo
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Acceso: `/admin/login`.
+- Edita portada, presentación, propuesta de valor, metodología, servicios, sección «Próximamente», preguntas frecuentes y datos de contacto.
+- Sube una imagen principal; GoDaddy conserva las imágenes escritas en `public/assets` entre despliegues.
+- Las solicitudes del formulario de contacto quedan en la bandeja del panel.
+- El nombre y el eslogan de marca son fijos según `docs/BRAND_GUIDELINES.md`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Consulta [docs/ADMIN_PANEL.md](docs/ADMIN_PANEL.md) para configurar las conexiones local y de GoDaddy.
 
-## Learn More
+## Compilación
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+El build usa Webpack y Tailwind CSS v4 mediante PostCSS para funcionar con el entorno de GoDaddy Node.js Hosting.
