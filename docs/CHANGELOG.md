@@ -2,6 +2,13 @@
 
 Los cambios se agregan al inicio de esta lista. Fechas en formato YYYY-MM-DD.
 
+## 2026-12-17 — Diagnóstico del bloqueo de sincronización de GoDaddy
+
+- GoDaddy rechazó Pull from remote porque su copia de trabajo tiene cambios locales sin guardar en `AGENTS.md`.
+- Se comprobó que el workspace local está limpio, en `main` y sincronizado con `origin`; el cambio que bloquea el pull está en GoDaddy y todavía no se ha inspeccionado.
+- El administrador de archivos de GoDaddy solo muestra el archivo en modo lectura, así que no permite restaurar esa copia desde la interfaz. El bloque de reglas de Next.js dentro de `AGENTS.md` se regenera automáticamente y puede ser el origen del cambio.
+- Próximo paso pendiente: usar `Push to remote` solo si GoDaddy permite verificar que enviará únicamente el cambio esperado; después ejecutar Pull from remote. Si no hay vista previa de los cambios, solicitar a soporte que limpie el archivo modificado en la copia de la app. No hacer push a ciegas.
+
 ## 2026-12-17 — Corrección de hidratación en la tabla de solicitudes
 
 - Se movió el formato localizado de fecha al Server Component y se envía como etiqueta renderizada a TanStack Table, evitando diferencias entre el formateador de Node y el navegador durante la hidratación.

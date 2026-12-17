@@ -9,7 +9,7 @@
 
 ## Producto y stack acordados
 
-- El proyecto es el sitio web corporativo de 3A Software Solutions, con un panel administrativo pequeño para editar el contenido aprobado, servicios, imágenes y datos de contacto.
+- El proyecto es un portafolio web personal para ofrecer servicios freelance, con un panel administrativo pequeño para editar el perfil, proyectos, imágenes y datos de contacto.
 - Stack acordado: Next.js App Router, React, TypeScript, Tailwind CSS v4 y shadcn/ui.
 - Despliegue objetivo: GoDaddy Node.js Hosting, importando desde GitHub cuando el repositorio esté listo.
 - Base de datos objetivo: MySQL administrado por GoDaddy para la aplicación publicada. No conectar Supabase ni usar el borrador PostgreSQL anterior sin que el usuario cambie esa decisión.
@@ -28,8 +28,6 @@
 
 - La web debe ser responsive, accesible, semántica y en español por defecto.
 - No inventes nombre, biografía, servicios, clientes, testimonios, proyectos ni datos de contacto del usuario. Usa marcadores explícitos hasta que el usuario comparta el contenido real.
-- Usa `docs/BRAND_GUIDELINES.md` como fuente de verdad para la identidad, posicionamiento, contenido aprobado y dirección visual de 3A Software Solutions.
-- No implementes un portafolio tradicional ni tarjetas de proyectos hasta que existan proyectos reales aprobados para publicar. Mientras tanto, la sección correspondiente debe seguir la pauta «Próximamente — Nuestra visión en acción» de la guía de marca.
 - Mantén el contenido editable fuera de los componentes visuales cuando sea práctico.
 
 ## Seguridad y operaciones

@@ -40,9 +40,10 @@ Para GoDaddy, configurar `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWOR
 
 ## Estado de sincronización y despliegue
 
-- El usuario informó que el repositorio quedó sincronizado con GoDaddy desde GitHub `main`.
-- Este workspace no tiene directorio `.git` ni remoto configurado. Por eso, el código construido aquí todavía debe incorporarse al repositorio conectado para que GoDaddy reciba estos cambios.
-- Tras actualizar GitHub, el usuario debe actualizar la vista previa desde GoDaddy (`Update Preview`) y revisar el resultado. La página de Next estándar que se observó anteriormente corresponde a un build previo, no a la versión corporativa descrita aquí.
+- El workspace está conectado al remoto `origin` (`https://github.com/pochis/3asoluciones.git`), en `main`, y quedó limpio tras el commit `d732848` (bandeja administrativa).
+- GoDaddy bloqueó la última sincronización porque su copia local de `AGENTS.md` tiene cambios sin guardar que serían sobrescritos. El administrador de archivos de GoDaddy solo permite leerlo, por lo que no se puede restaurar desde esa interfaz. `AGENTS.md` incluye un bloque que Next.js vuelve a generar durante `next dev`; podría explicar el cambio local.
+- Próximo paso: en GitHub dentro de GoDaddy, revisar si `Push to remote` permite inspeccionar y enviar únicamente el cambio local de `AGENTS.md`. Solo hacerlo si la vista previa confirma que no enviará otros cambios no deseados; luego reintentar Pull from remote para integrar lo que ya está en GitHub. Si no se puede revisar el alcance del push, pedir a soporte de GoDaddy que limpie/restablezca el cambio local de `AGENTS.md` en la copia de la app. No hacer push a ciegas.
+- La página de Next estándar que se observó anteriormente corresponde a un build previo, no a la versión corporativa descrita aquí.
 - No se ha publicado la aplicación en un dominio ni se ha confirmado un plan de publicación.
 
 ## Verificación
@@ -58,7 +59,7 @@ Para GoDaddy, configurar `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWOR
 
 1. Completar `DB_PASSWORD` en `.env.local`; ejecutar `npm run db:migrate` y `npm run db:seed` desde una terminal interactiva. El intento de conexión anterior confirmó que la contraseña aún falta.
 2. Probar acceso administrativo, edición de contenido y recepción de solicitudes con MySQL local.
-3. Transferir los cambios del workspace al repositorio de GitHub conectado y activar `Update Preview` en GoDaddy.
+3. Resolver el cambio local de `AGENTS.md` en GoDaddy, conservar una copia antes de restablecerlo y volver a ejecutar Pull from remote / Update Preview.
 4. Configurar MySQL y `SESSION_SECRET` en la variante `PREVIEW`; ejecutar migraciones y seed en la base de hosting.
 5. Compartir recursos de marca faltantes y completar textos legales antes de publicar si aplican.
 6. Confirmar el plan de GoDaddy y el dominio antes de preparar publicación.
