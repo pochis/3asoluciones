@@ -235,7 +235,7 @@ Validamos el funcionamiento, optimizamos el rendimiento y cuidamos cada detalle.
 
 Acompañamos la evolución del producto para adaptarlo a nuevas necesidades y oportunidades.
 
-## 5.5 Próximamente — Nuestra visión en acción
+## 5.5 Portafolio — Próximamente
 
 **IMPORTANTE: NO IMPLEMENTAR UN PORTAFOLIO TRADICIONAL POR AHORA.**
 
@@ -269,9 +269,31 @@ OUR WORK · COMING SOON
 - Utilizar una composición visual atractiva, con tipografía protagonista y animaciones sutiles.
 - Mantener la coherencia con el resto de la identidad visual.
 
-La sección debe transmitir expectativa, profesionalismo y una visión de futuro.
+La sección debe transmitir expectativa, profesionalismo y una visión de futuro. El menú «Portafolio» debe dirigir a esta sección temporal.
 
 Cuando existan proyectos reales aprobados para publicación, esta sección podrá evolucionar a un portafolio completo.
+
+## 5.6 VISIÓN
+
+La sección «Visión» es independiente del portafolio temporal y presenta la perspectiva de 3ASOLUCIONES sobre el papel de la tecnología.
+
+**Título principal:**
+
+Imaginamos un futuro donde la tecnología abre nuevas posibilidades.
+
+**Texto:**
+
+En 3ASOLUCIONES creemos que la tecnología debe ser una herramienta para transformar ideas en oportunidades reales.
+
+Nuestra visión es impulsar la evolución digital de empresas y emprendedores mediante soluciones tecnológicas innovadoras, accesibles y diseñadas para resolver desafíos reales.
+
+Queremos contribuir a un entorno empresarial donde la innovación, el desarrollo de software y la inteligencia artificial permitan crear nuevas oportunidades de crecimiento.
+
+**Directrices de diseño:**
+
+- Usar fondo oscuro, tipografía Manrope, tonos neutros y acento verde lima `#D7FF5F`.
+- Mantener una jerarquía clara entre título y descripción, con espacios generosos y composición responsive.
+- No agregar imágenes de stock ni elementos decorativos innecesarios.
 
 ## 5.6 PREGUNTAS FRECUENTES
 

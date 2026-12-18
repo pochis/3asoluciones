@@ -132,13 +132,13 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="vision" aria-labelledby="vision-title" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
+        <section id="portafolio" aria-labelledby="portfolio-title" className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
           <div className="relative overflow-hidden rounded-[2rem] border border-[#111111]/10 bg-[#f4f4f4] px-6 py-10 sm:px-10 sm:py-14 lg:px-16 lg:py-20">
             <span className="absolute right-6 top-6 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#777777] sm:right-10 sm:top-10">Our work · Coming soon</span>
             <div className="relative grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-end">
               <div>
-                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#777777]">05 / Próximamente — Nuestra visión en acción</p>
-                <h2 id="vision-title" className="max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.075em] sm:text-7xl">{content.vision.title}</h2>
+                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#777777]">05 / Portafolio</p>
+                <h2 id="portfolio-title" className="max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.075em] sm:text-7xl">{content.vision.title}</h2>
               </div>
               <div className="max-w-xl lg:justify-self-end">
                 <p className="text-base leading-8 text-[#555555] sm:text-lg sm:leading-9">{content.vision.description}</p>
@@ -153,10 +153,26 @@ export default async function Home() {
           </div>
         </section>
 
+        <section id="vision" aria-labelledby="vision-title" className="bg-[#111111] text-white">
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24 lg:px-12">
+            <div>
+              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#d7ff5f]">06 / Visión</p>
+              <h2 id="vision-title" className="max-w-2xl text-4xl font-semibold leading-[1.02] tracking-[-0.065em] sm:text-6xl lg:text-7xl">
+                Imaginamos un futuro donde la tecnología abre nuevas posibilidades.
+              </h2>
+            </div>
+            <div className="max-w-2xl space-y-6 text-base leading-8 text-white/65 sm:text-lg sm:leading-9 lg:justify-self-end">
+              <p>En 3ASOLUCIONES creemos que la tecnología debe ser una herramienta para transformar ideas en oportunidades reales.</p>
+              <p>Nuestra visión es impulsar la evolución digital de empresas y emprendedores mediante soluciones tecnológicas innovadoras, accesibles y diseñadas para resolver desafíos reales.</p>
+              <p>Queremos contribuir a un entorno empresarial donde la innovación, el desarrollo de software y la inteligencia artificial permitan crear nuevas oportunidades de crecimiento.</p>
+            </div>
+          </div>
+        </section>
+
         <section aria-labelledby="faq-title" className="border-y border-[#111111]/10 bg-[#f4f4f4]">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24 lg:px-12">
             <div>
-              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#777777]">06 / Preguntas frecuentes</p>
+              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#777777]">07 / Preguntas frecuentes</p>
               <h2 id="faq-title" className="max-w-md text-4xl font-semibold leading-[1.03] tracking-[-0.065em] sm:text-6xl">Respuestas claras para empezar.</h2>
             </div>
             <div className="divide-y divide-[#111111]/15 border-y border-[#111111]/15">
@@ -175,7 +191,7 @@ export default async function Home() {
 
         <section id="contacto" aria-labelledby="contact-title" className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-12">
           <div>
-            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#777777]">07 / Contacto</p>
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-[#777777]">08 / Contacto</p>
             <h2 id="contact-title" className="max-w-lg text-4xl font-semibold leading-[1.03] tracking-[-0.065em] sm:text-6xl">{content.contact.title}</h2>
             <p className="mt-5 max-w-md text-base leading-7 text-[#666666] sm:text-lg">{content.contact.description}</p>
             <div className="mt-8 space-y-3 text-sm text-[#555555]">

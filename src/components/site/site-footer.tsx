@@ -27,6 +27,8 @@ export function SiteFooter({ content }: { content: SiteContent }) {
             <a href="#inicio" className="hover:text-white">Inicio</a>
             <a href="#nosotros" className="hover:text-white">Nosotros</a>
             <a href="#servicios" className="hover:text-white">Servicios</a>
+            <a href="#portafolio" className="hover:text-white">Portafolio</a>
+            <a href="#vision" className="hover:text-white">Visión</a>
             <a href="#contacto" className="hover:text-white">Contacto</a>
           </nav>
           {legalLinks.length > 0 && (

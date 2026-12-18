@@ -91,8 +91,8 @@ export function ContentEditor({ content }: { content: SiteContent }) {
           </div>
         </section>
 
-        <section id="vision" className="scroll-mt-8 rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
-          <GroupTitle number="D / Próximamente" title="Nuestra visión en acción" description="Esta sección comunica expectativa. No permite crear proyectos ni tarjetas." />
+        <section id="portafolio" className="scroll-mt-8 rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
+          <GroupTitle number="D / Portafolio" title="Próximamente" description="Esta sección comunica expectativa. No permite crear proyectos ni tarjetas." />
           <div className="grid gap-5">
             <TextField label="Título" name="visionTitle" value={content.vision.title} maxLength={120} />
             <TextField label="Descripción" name="visionDescription" value={content.vision.description} multiline maxLength={420} />

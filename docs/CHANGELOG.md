@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Navegación independiente para Portafolio y Visión
+
+- Se cambió el destino de la sección temporal a `#portafolio`, conservando su contenido y diseño.
+- Se agregó una sección `#vision` con el texto aprobado, fondo oscuro y composición responsive.
+- Se ordenó el menú principal como Inicio, Nosotros, Servicios, Portafolio y Visión, y se añadieron esos destinos al footer.
+
 ## 2026-12-18 — Toasts de un solo uso en el panel
 
 - Se agregó un identificador único a cada respuesta de acción del panel para evitar que Sonner repita el mismo aviso por renderizados duplicados o al recargar la página.

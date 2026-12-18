@@ -2,9 +2,10 @@ import Image from "next/image";
 import { brand } from "@/content/site-content";
 
 const navigation = [
+  { href: "#inicio", label: "Inicio" },
   { href: "#nosotros", label: "Nosotros" },
   { href: "#servicios", label: "Servicios" },
-  { href: "#metodologia", label: "Metodología" },
+  { href: "#portafolio", label: "Portafolio" },
   { href: "#vision", label: "Visión" },
 ];
 

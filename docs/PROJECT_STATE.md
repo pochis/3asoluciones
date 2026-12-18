@@ -18,7 +18,7 @@ Sitio corporativo de 3A Software Solutions para presentar sus soluciones digital
 
 ## Implementado en el workspace
 
-- Portada corporativa responsive con hero de texto centrado a todo el ancho y fondo Web Threads de React Bits, ajustado a la paleta y parámetros del preset Aurora de la demo. El fondo está aislado en `src/components/site/hero-background.tsx` para facilitar futuros cambios de variante; además incluye nosotros, propuesta de valor, cinco servicios, metodología, sección Próximamente, preguntas frecuentes y contacto. No contiene tarjetas de proyectos ni imagen principal.
+- Portada corporativa responsive con hero de texto centrado a todo el ancho y fondo Web Threads de React Bits, ajustado a la paleta y parámetros del preset Aurora de la demo. El fondo está aislado en `src/components/site/hero-background.tsx` para facilitar futuros cambios de variante; además incluye nosotros, propuesta de valor, cinco servicios, metodología, portafolio temporal, visión, preguntas frecuentes y contacto. No contiene tarjetas de proyectos ni imagen principal.
 - En la metodología, los títulos de las etapas mantienen una altura mínima común para alinear visualmente las descripciones en columnas.
 - Iconografía web preparada desde el logo lima aprobado: `src/app/favicon.ico` con entradas 16/32/64; PNG de 16, 32, 64, 180, 192 y 512 px en `public/icons/`. `metadata.icons` declara favicon PNG, Apple Touch Icon e iconos 192/512. El proyecto no usa manifest PWA.
 - Los iconos ahora llevan disco oscuro circular y esquinas transparentes; el encabezado y el pie muestran el logo lima con resplandor dentro de un emblema circular en lugar del monograma «3A».
@@ -37,6 +37,7 @@ Sitio corporativo de 3A Software Solutions para presentar sus soluciones digital
 - Formulario público validado en servidor. Las solicitudes se guardan en MySQL y, al enviarse, muestra una confirmación agradeciendo el contacto e indicando que el equipo se comunicará pronto.
 - El selector «Servicio de interés» se alimenta únicamente de los servicios activos administrados en el panel; para ofrecer «Otro», se agrega como servicio desde el panel.
 - El hero no usa imágenes. Usa `src/components/site/hero-background.tsx` como selector desacoplado de fondo; ahora renderiza `src/components/animations/web-threads.tsx` de React Bits con WebGL2 y paleta/preset Aurora. Los componentes de animación reutilizables se agrupan en `src/components/animations/`.
+- La navegación pública ordena Inicio, Nosotros, Servicios, Portafolio y Visión. Portafolio conserva el mensaje temporal «Estamos construyendo lo que viene» y Visión presenta su propio contenido institucional.
 - Guía de configuración del panel en `docs/ADMIN_PANEL.md`; `.env.example` incluye solamente nombres de variables sin credenciales.
 - Build configurado con Webpack y PostCSS para evitar el error de permisos de Turbopack visto en GoDaddy; se retiraron fuentes remotas del scaffold.
 
