@@ -1,5 +1,6 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -102,13 +103,13 @@ export async function saveSiteContentAction(formData: FormData) {
     termsUrl: readText(formData, "termsUrl"),
   };
   const result = editorSchema.safeParse(raw);
-  if (!result.success) redirect("/admin?error=validation#editor");
+  if (!result.success) redirect(`/admin?error=validation&toastId=${randomUUID()}#editor`);
 
   let current;
   try {
     current = await getSiteContent();
   } catch {
-    redirect("/admin?error=database#editor");
+    redirect(`/admin?error=database&toastId=${randomUUID()}#editor`);
   }
   const content = {
     ...current,
@@ -133,14 +134,14 @@ export async function saveSiteContentAction(formData: FormData) {
     legal: { privacyUrl: result.data.privacyUrl, termsUrl: result.data.termsUrl },
   };
   const checked = siteContentSchema.safeParse(content);
-  if (!checked.success) redirect("/admin?error=validation#editor");
+  if (!checked.success) redirect(`/admin?error=validation&toastId=${randomUUID()}#editor`);
 
   try {
     await saveSiteContent(checked.data);
   } catch {
-    redirect("/admin?error=database#editor");
+    redirect(`/admin?error=database&toastId=${randomUUID()}#editor`);
   }
   revalidatePath("/");
   revalidatePath("/admin");
-  redirect("/admin?saved=1#editor");
+  redirect(`/admin?saved=1&toastId=${randomUUID()}#editor`);
 }

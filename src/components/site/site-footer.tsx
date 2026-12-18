@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { brand, type SiteContent } from "@/content/site-content";
 
 export function SiteFooter({ content }: { content: SiteContent }) {
@@ -11,7 +12,9 @@ export function SiteFooter({ content }: { content: SiteContent }) {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto] lg:px-12">
         <div>
           <a href="#inicio" className="inline-flex items-center gap-3 text-base font-semibold">
-            <span className="grid size-10 place-items-center rounded-full border border-[#d7ff5f]/50 text-sm tracking-[-0.08em] text-[#d7ff5f]">3A</span>
+            <span className="grid size-10 place-items-center overflow-hidden rounded-full border border-[#d7ff5f]/50 bg-[#0b0b0b]">
+              <Image src="/brand/3a-logo-lime-glow.png" alt="" aria-hidden="true" width={36} height={21} className="h-auto w-9" />
+            </span>
             {brand.name}
           </a>
           <p className="mt-4 max-w-md text-sm leading-6 text-white/60">

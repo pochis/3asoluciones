@@ -1,6 +1,6 @@
-# 3A Software Solutions
+# 3Asoluciones
 
-Sitio corporativo de 3A Software Solutions construido con Next.js App Router, React, TypeScript y Tailwind CSS v4.
+Sitio corporativo de 3Asoluciones construido con Next.js App Router, React, TypeScript y Tailwind CSS v4.
 
 ## Desarrollo local
 
@@ -34,6 +34,8 @@ npm run dev
 - El nombre y el eslogan de marca son fijos según `docs/BRAND_GUIDELINES.md`.
 
 Consulta [docs/ADMIN_PANEL.md](docs/ADMIN_PANEL.md) para configurar las conexiones local y de GoDaddy.
+
+En GoDaddy, la app recibe las variables de conexión a su MySQL administrado. Configura `DB_SSL=true` y `SESSION_SECRET`; aplica el esquema desde **Database → SQL editor** con los cuatro archivos de `database/migrations/`. Preview y Publish comparten la misma base. El seed del administrador para GoDaddy aún está pendiente.
 
 ## Compilación
 

@@ -56,9 +56,9 @@ export const siteContentSchema = z.object({
 export type SiteContent = z.infer<typeof siteContentSchema>;
 
 export const brand = {
-  name: "3A Software Solutions",
+  name: "3Asoluciones",
   slogan: "Ideas que evolucionan. Tecnología que transforma.",
-  seoTitle: "3A Software Solutions | Desarrollo de Software y Soluciones Digitales",
+  seoTitle: "3Asoluciones | Desarrollo de Software y Soluciones Digitales",
   seoDescription:
     "Desarrollamos páginas web, software a medida, aplicaciones móviles, e-commerce y soluciones de inteligencia artificial para empresas y emprendedores.",
 };
@@ -73,7 +73,7 @@ export const defaultSiteContent: SiteContent = {
   about: {
     title: "Tecnología con propósito. Soluciones con visión.",
     paragraphs: [
-      "En 3A Software Solutions somos una empresa enfocada en el desarrollo de soluciones digitales y tecnológicas que responden a los desafíos del mundo empresarial.",
+      "En 3Asoluciones somos una empresa enfocada en el desarrollo de soluciones digitales y tecnológicas que responden a los desafíos del mundo empresarial.",
       "Combinamos estrategia, diseño y desarrollo de software para crear productos digitales funcionales, eficientes y preparados para evolucionar.",
       "Trabajamos junto a empresas, emprendedores y organizaciones que buscan aprovechar la tecnología para optimizar sus operaciones, fortalecer su presencia digital y convertir sus ideas en proyectos reales.",
     ],
@@ -111,11 +111,11 @@ export const defaultSiteContent: SiteContent = {
   vision: {
     title: "Estamos construyendo lo que viene.",
     description:
-      "En 3A Software Solutions trabajamos constantemente en nuevas ideas y soluciones tecnológicas. Muy pronto compartiremos algunos de los proyectos que reflejan nuestra visión, creatividad y pasión por la innovación.",
+      "En 3Asoluciones trabajamos constantemente en nuevas ideas y soluciones tecnológicas. Muy pronto compartiremos algunos de los proyectos que reflejan nuestra visión, creatividad y pasión por la innovación.",
     closing: "El futuro digital está en desarrollo.",
   },
   faqs: [
-    { question: "¿Qué tipo de proyectos desarrolla 3A Software Solutions?", answer: "Desarrollamos sitios web, aplicaciones móviles, software empresarial personalizado, tiendas online y soluciones de inteligencia artificial y automatización." },
+    { question: "¿Qué tipo de proyectos desarrolla 3Asoluciones?", answer: "Desarrollamos sitios web, aplicaciones móviles, software empresarial personalizado, tiendas online y soluciones de inteligencia artificial y automatización." },
     { question: "¿Trabajan con empresas y emprendedores?", answer: "Sí. Trabajamos con empresas, emprendedores y startups que buscan desarrollar productos digitales o mejorar sus procesos mediante tecnología." },
     { question: "¿Pueden desarrollar una solución desde cero?", answer: "Sí. Podemos acompañar el proceso desde la definición de la idea y la planificación hasta el diseño, desarrollo e implementación de la solución." },
     { question: "¿Los proyectos se desarrollan a medida?", answer: "Sí. Cada proyecto se analiza de acuerdo con sus objetivos, necesidades y alcance para definir una solución adecuada." },

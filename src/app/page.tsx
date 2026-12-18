@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { connection } from "next/server";
 import { ContactForm } from "@/components/site/contact-form";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { HeroBackground } from "@/components/site/hero-background";
 import { brand } from "@/content/site-content";
 import { getSiteContent } from "@/features/site/repository";
 
@@ -19,23 +19,24 @@ export default async function Home() {
       <SiteHeader />
 
       <main id="contenido">
-        <section id="inicio" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-[#111111] text-white">
-          <div className="mx-auto grid min-h-[620px] max-w-7xl items-center gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:min-h-[720px] lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:px-12">
-            <div className="relative z-10">
+        <section id="inicio" aria-labelledby="hero-title" className="hero-network relative isolate overflow-hidden bg-[#111111] text-white">
+          <HeroBackground />
+          <div className="relative mx-auto flex min-h-[620px] w-full items-center justify-center px-5 py-20 text-center sm:px-8 sm:py-24 lg:min-h-[720px] lg:px-12">
+            <div className="relative z-10 flex w-full max-w-6xl flex-col items-center">
               <p className="mb-8 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/60 sm:text-sm">
                 <span className="size-2 rounded-full bg-[#d7ff5f]" aria-hidden="true" />
                 Soluciones digitales · Tecnología con propósito
               </p>
-              <h1 id="hero-title" className="max-w-4xl text-[clamp(3.35rem,8vw,7.25rem)] font-semibold leading-[0.92] tracking-[-0.075em]">
+              <h1 id="hero-title" className="w-full text-balance text-[clamp(3.35rem,8vw,7.25rem)] font-semibold leading-[0.92] tracking-[-0.075em]">
                 {content.hero.title}
               </h1>
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-white/70 sm:text-xl sm:leading-9">
+              <p className="mt-8 max-w-4xl text-lg leading-8 text-white/70 sm:text-xl sm:leading-9">
                 {content.hero.description}
               </p>
               <p className="mt-7 text-sm font-medium tracking-wide text-[#d7ff5f] sm:text-base">
                 {brand.slogan}
               </p>
-              <div className="mt-9 flex flex-wrap gap-3">
+              <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <a href="#contacto" className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#d7ff5f] px-6 py-3 text-sm font-semibold text-[#111111] transition-transform hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none">
                   Hablemos de tu proyecto <span aria-hidden="true">↗</span>
                 </a>
@@ -45,46 +46,6 @@ export default async function Home() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[34rem] lg:justify-self-end">
-              <div aria-hidden="true" className="absolute -right-8 -top-8 size-32 rounded-full border border-[#d7ff5f]/30 sm:size-44" />
-              <div className="relative aspect-[0.94] overflow-hidden rounded-[2rem] border border-white/10 bg-[#252525] p-7 sm:p-9">
-                {content.hero.imagePath ? (
-                  <Image
-                    src={content.hero.imagePath}
-                    alt="Imagen corporativa de 3A Software Solutions"
-                    fill
-                    priority
-                    unoptimized
-                    sizes="(max-width: 1024px) 90vw, 40vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-                    <div className="absolute -right-14 -top-8 size-72 rounded-full border border-white/10 sm:size-96" />
-                    <div className="absolute -right-1 top-8 size-56 rounded-full border border-white/10 sm:size-72" />
-                    <div className="absolute bottom-[-7rem] left-[-5rem] size-72 rounded-full bg-[#d7ff5f] sm:size-96" />
-                    <div className="absolute inset-0 bg-[linear-gradient(140deg,transparent_42%,rgba(17,17,17,0.86)_78%)]" />
-                    <div className="absolute bottom-[17%] right-[17%] h-[43%] w-[43%] rotate-[-12deg] rounded-[2rem] border border-white/50 bg-white/5 backdrop-blur-[2px]" />
-                    <div className="absolute bottom-[23%] right-[23%] h-[28%] w-[28%] rotate-[8deg] rounded-[1.5rem] bg-[#111111]" />
-                  </div>
-                )}
-                <div className="relative flex h-full flex-col justify-between">
-                  <div className="flex items-start justify-between gap-5">
-                    <p className="max-w-36 text-xs font-medium uppercase leading-5 tracking-[0.17em] text-white/60">
-                      Estrategia · Diseño · Desarrollo
-                    </p>
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full border border-white/20 text-lg text-[#d7ff5f]" aria-hidden="true">↗</span>
-                  </div>
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.2em] text-white/60">3A Software Solutions</p>
-                    <p className="mt-3 max-w-sm text-2xl font-medium leading-tight tracking-[-0.04em] sm:text-3xl">
-                      Ideas que evolucionan. <span className="text-[#d7ff5f]">Tecnología que transforma.</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <p className="mt-4 text-right text-xs text-white/45">Innovación conectada con objetivos reales.</p>
-            </div>
           </div>
           <div aria-hidden="true" className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-[#d7ff5f]/60 to-transparent" />
         </section>
@@ -161,9 +122,9 @@ export default async function Home() {
             </div>
             <ol className="grid gap-x-8 gap-y-10 border-t border-white/20 pt-8 sm:grid-cols-2 lg:grid-cols-5">
               {content.process.steps.map((step, index) => (
-                <li key={step.title} className="relative">
+                <li key={step.title} className="relative flex flex-col">
                   <span className="font-mono text-sm text-[#d7ff5f]">0{index + 1}</span>
-                  <h3 className="mt-5 text-lg font-semibold tracking-[-0.03em]">{step.title}</h3>
+                  <h3 className="mt-5 min-h-14 text-lg font-semibold leading-6 tracking-[-0.03em]">{step.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-white/60">{step.description}</p>
                 </li>
               ))}

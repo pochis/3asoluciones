@@ -38,21 +38,26 @@ No guardes los valores reales en Git ni los incluyas en un archivo `.env` versio
 
 ## MySQL
 
-El adaptador usa `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`. Localmente se leen de `.env.local`; en GoDaddy se configuran como variables de entorno de la aplicación.
+El adaptador usa `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` y `DB_PASSWORD`. Localmente se leen de `.env.local`; GoDaddy inyecta las cinco variables para su MySQL administrado.
 
 En GoDaddy configura `DB_SSL=true` para que la conexión a MySQL use TLS. Si el certificado de la base de datos no está en las autoridades de confianza del sistema, configura `DB_SSL_CA` con el certificado CA PEM proporcionado por GoDaddy. La verificación del certificado permanece activa. En local, omite `DB_SSL` o déjalo en `false` si MariaDB no tiene TLS configurado. No habilites `allowPublicKeyRetrieval` para resolver autenticación sin TLS.
 
-En una base de GoDaddy vacía no hace falta importar manualmente las tablas: `npm run db:migrate` las crea desde `database/migrations/`, y `npm run db:seed` registra el administrador inicial y el correo de contacto. El seed pide la contraseña inicial de forma interactiva. Ejecuta ambos comandos contra la base destino configurada, primero migraciones y luego seed.
+En una base de GoDaddy vacía no hace falta importar un volcado local. Abre **Database → SQL editor** de la app y ejecuta, uno por uno y en orden, los contenidos de `database/migrations/0001_create_site_content.sql`, `0002_create_contact_messages.sql`, `0003_create_admin_users.sql` y `0004_create_site_settings.sql`. Son sentencias `CREATE TABLE IF NOT EXISTS`.
 
-Ejecuta `npm run db:migrate` para crear y versionar el esquema; `npm run db:seed` inicializa el administrador. Ejecuta migraciones antes del seed.
+El editor SQL no registra esas migraciones en `schema_migrations`. Si luego se ejecuta `npm run db:migrate` desde un entorno con acceso a la base, las sentencias se repetirán sin alterar las tablas existentes y el comando registrará las versiones.
+
+**Inicializar el administrador en GoDaddy:** después de aplicar las migraciones, ejecuta localmente `npm run db:seed-sql`. El comando pide la contraseña dos veces sin mostrarla y genera dos sentencias SQL: una inserta el hash scrypt del administrador sin sobrescribirlo si ya existe, y otra configura el correo de contacto. Copia el SQL generado en **GoDaddy → Database → SQL editor** y ejecútalo. No guardes el SQL generado en el repositorio ni compartas el hash.
+
+En local, ejecuta `npm run db:migrate` para crear y versionar el esquema y luego `npm run db:seed` para inicializar el administrador. En GoDaddy, aplica primero las cuatro migraciones desde el editor SQL y después usa el generador `npm run db:seed-sql`.
 
 ## Qué se puede administrar
 
-- Textos de portada, nosotros, propuesta de valor y metodología.
+Las confirmaciones y errores de acciones del panel aparecen como toast accesibles en la esquina inferior derecha. Cada aviso es de un solo uso y se cierra automáticamente a los 3 segundos.
+
+- Textos de portada, nosotros, propuesta de valor y metodología. El hero no admite una imagen; el fondo animado se configura en código desde `src/components/site/hero-background.tsx`.
 - Cinco servicios aprobados, sus descripciones y si se muestran en el sitio.
 - Textos de la sección «Próximamente — Nuestra visión en acción». El panel no permite crear proyectos ni tarjetas.
 - Preguntas frecuentes y canales de contacto.
-- Imagen principal en PNG, JPG o WebP, hasta 5 MB. Las imágenes se escriben en `public/assets`, ubicación que GoDaddy documenta como persistente entre despliegues.
 - Solicitudes recibidas en `/admin/solicitudes`: tabla con diez filas por página, búsqueda por nombre/correo/empresa/servicio/mensaje, filtro por estado, ordenamiento desde los encabezados y expansión para leer el mensaje completo. Los filtros, el orden y la página se reflejan en la URL; las consultas se ejecutan en MySQL.
 - Indicador de solicitudes sin leer en la navegación del panel, actualizado cada 30 segundos mientras la sesión está abierta. Cada solicitud nueva genera un anuncio accesible; la fila también se puede marcar como leída.
 

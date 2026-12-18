@@ -1,15 +1,15 @@
 # MASTER BRAND & WEBSITE CONTENT GUIDE
-# 3A SOFTWARE SOLUTIONS
+# 3ASOLUCIONES
 
 **Documento maestro de identidad de marca, contenido y comunicación.**
 
-Este documento define la identidad, posicionamiento, servicios, contenido y lineamientos visuales de 3A Software Solutions. Debe utilizarse como referencia durante todo el desarrollo del sitio web.
+Este documento define la identidad, posicionamiento, servicios, contenido y lineamientos visuales de 3asoluciones. Debe utilizarse como referencia durante todo el desarrollo del sitio web.
 
 ---
 
 # 1. IDENTIDAD DE MARCA
 
-**Nombre comercial:** 3A Software Solutions
+**Nombre comercial:** 3Asoluciones
 
 **Posicionamiento:** Agencia de soluciones digitales y transformación tecnológica.
 

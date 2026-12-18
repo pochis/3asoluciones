@@ -2,21 +2,24 @@ import Link from "next/link";
 import { loginAction } from "@/features/admin/auth-actions";
 import { isAdminLoginConfigured } from "@/lib/admin-session";
 import { isDatabaseConfigured } from "@/lib/database";
+import { AdminActionToast, AdminToaster } from "@/components/admin/admin-toasts";
 
 type LoginPageProps = {
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; notice?: string; toastId?: string }>;
 };
 
 export default async function AdminLoginPage({ searchParams }: LoginPageProps) {
-  const { error } = await searchParams;
+  const { error, notice, toastId } = await searchParams;
   const loginConfigured = isAdminLoginConfigured();
 
   return (
     <main className="grid min-h-screen place-items-center px-5 py-12">
       <div className="w-full max-w-md rounded-3xl border border-black/10 bg-white p-7 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.35)] sm:p-9">
+        <AdminActionToast message={notice === "logged-out" ? "Sesión cerrada correctamente." : ""} eventId={toastId} clearParams={["notice"]} />
+        <AdminToaster />
         <Link href="/" className="inline-flex items-center gap-3 text-sm font-semibold">
           <span className="grid size-10 place-items-center rounded-full bg-[#111111] text-xs text-[#d7ff5f]">3A</span>
-          3A Software Solutions
+          3Asoluciones
         </Link>
 
         <p className="mt-10 text-xs font-semibold uppercase tracking-[0.18em] text-[#777777]">Administración</p>

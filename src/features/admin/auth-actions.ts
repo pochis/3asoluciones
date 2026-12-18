@@ -1,5 +1,6 @@
 "use server";
 
+import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import {
   createAdminSession,
@@ -16,10 +17,10 @@ export async function loginAction(formData: FormData) {
   if (!(await verifyAdminCredentials(email, password))) redirect("/admin/login?error=invalid");
 
   await createAdminSession(email);
-  redirect("/admin");
+  redirect(`/admin?notice=logged-in&toastId=${randomUUID()}`);
 }
 
 export async function logoutAction() {
   await destroyAdminSession();
-  redirect("/admin/login");
+  redirect(`/admin/login?notice=logged-out&toastId=${randomUUID()}`);
 }

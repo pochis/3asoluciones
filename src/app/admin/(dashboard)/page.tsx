@@ -4,21 +4,24 @@ import { getContactMessageStats } from "@/features/contact/repository";
 import { getSiteContent } from "@/features/site/repository";
 import { isDatabaseConfigured } from "@/lib/database";
 import { ContentEditor } from "@/components/admin/content-editor";
+import { AdminActionToast } from "@/components/admin/admin-toasts";
 
 type AdminPageProps = {
-  searchParams: Promise<{ saved?: string; error?: string; image?: string }>;
-};
-
-const imageMessages: Record<string, string> = {
-  saved: "La imagen principal se guardó.",
-  removed: "Se quitó la imagen principal.",
-  missing: "Selecciona una imagen antes de guardar.",
-  large: "La imagen supera el límite de 5 MB.",
-  type: "Usa una imagen JPG, PNG o WebP válida.",
+  searchParams: Promise<{ saved?: string; error?: string; notice?: string; toastId?: string }>;
 };
 
 export default async function AdminPage({ searchParams }: AdminPageProps) {
   const params = await searchParams;
+  const toastMessage = params.saved === "1"
+    ? "Cambios guardados correctamente."
+    : params.error === "validation"
+      ? "Revisa los campos y vuelve a guardar."
+      : params.error === "database"
+        ? "No se pudieron guardar los cambios. Revisa la conexión a la base de datos."
+        : params.notice === "logged-in"
+          ? "Sesión iniciada correctamente."
+          : "";
+  const toastVariant = params.error ? "error" : "success";
   let content = defaultSiteContent;
   let unreadCount = 0;
   let databaseError = "";
@@ -41,7 +44,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#777777]">Área privada</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-[-0.065em] sm:text-5xl">Administra tu sitio.</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#666666]">Edita el contenido aprobado, actualiza la imagen principal y consulta las solicitudes recibidas.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#666666]">Edita el contenido aprobado y consulta las solicitudes recibidas.</p>
         </div>
         <a href="/" target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-full bg-[#d7ff5f] px-5 py-2.5 text-sm font-semibold sm:self-auto">Abrir sitio ↗</a>
       </div>
@@ -58,9 +61,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
           <p className="mt-2">{databaseError}</p>
         </div>
       )}
-      {params.saved === "1" && <p role="status" className="mt-6 rounded-xl bg-green-50 px-4 py-3 text-sm text-green-800">El contenido del sitio quedó guardado.</p>}
-      {params.error === "validation" && <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">Revisa los campos marcados y vuelve a guardar.</p>}
-      {params.image && <p role="status" className="mt-6 rounded-xl bg-white px-4 py-3 text-sm text-[#333333]">{imageMessages[params.image] ?? "No se pudo actualizar la imagen."}</p>}
+      <AdminActionToast message={toastMessage} variant={toastVariant} eventId={params.toastId} clearParams={["saved", "error", "notice"]} />
 
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         <Link href="#contenido" className="rounded-2xl border border-black/10 bg-white p-5 transition-colors hover:border-black/40">

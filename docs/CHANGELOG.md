@@ -1,6 +1,76 @@
 # Changelog
 
+## 2026-12-18 — Toasts de un solo uso en el panel
+
+- Se agregó un identificador único a cada respuesta de acción del panel para evitar que Sonner repita el mismo aviso por renderizados duplicados o al recargar la página.
+- Los parámetros temporales se limpian de la URL antes de mostrar el aviso y cada toast desaparece automáticamente a los 3 segundos.
+
+## 2026-12-18 — Toasts para acciones del panel
+
+- Se integró Sonner de shadcn/ui con posición fija abajo a la derecha.
+- Se añadieron notificaciones para guardar contenido, errores de validación/guardado, marcar solicitudes como leídas e iniciar/cerrar sesión.
+- Las notificaciones se activan desde los resultados de acciones y limpian sus parámetros temporales de la URL.
+
+## 2026-12-18 — Emblemas circulares para logo web e iconos
+
+- Se actualizaron los iconos para usar un disco oscuro circular con esquinas transparentes, manteniendo la proporción horizontal del símbolo.
+- Se reemplazó el monograma «3A» del encabezado y el pie por el logo lima con resplandor dentro de un emblema circular.
+
+## 2026-12-18 — Iconos web derivados del logo aprobado
+
+- Se generaron favicon ICO multirresolución y PNG cuadrados desde la versión lima plana aprobada, centrados sobre fondo `#0B0B0B` sin deformar el símbolo.
+- Se reemplazó el favicon previo en `src/app/favicon.ico` y se añadieron metadatos para tamaños PNG y Apple Touch Icon.
+- No se añadió manifest PWA porque el proyecto no tenía una configuración PWA.
+- Se añadieron metadata Open Graph y Twitter usando el logo lima con resplandor; queda pendiente fijar `metadataBase` cuando se confirme el dominio.
+- Se resolvió la base de las URLs sociales desde `NEXT_PUBLIC_SITE_URL` o desde el host/protocolo de la solicitud, evitando que Next publique `localhost`.
+
+## 2026-12-18 — Tipografía Manrope
+
+- Se sustituyó Arial por Manrope Variable en toda la interfaz.
+- La fuente se sirve desde los archivos locales del paquete Fontsource; no se carga desde Google Fonts en tiempo de ejecución.
+
+## 2026-12-18 — Nombre del sitio actualizado a 3Asoluciones
+
+- Se actualizó el título del navegador, nombre de marca, login, confirmación de contacto, contenido predeterminado, README y guía de marca.
+- El nombre de marca no se administra desde el panel; el contenido ya guardado en MySQL puede requerir edición desde el panel.
+
+## 2026-12-18 — Seed del administrador para SQL editor de GoDaddy
+
+- Se añadió `npm run db:seed-sql`, que solicita la contraseña sin eco y genera SQL con hash scrypt para copiar al SQL editor de GoDaddy.
+- El SQL usa `INSERT IGNORE` para no reemplazar la contraseña de una cuenta ya inicializada y configura el correo de contacto.
+- Se documentó ejecutar primero las migraciones y luego inicializar la cuenta en GoDaddy.
+
+## 2026-12-18 — Hero centrado con fondo Web Threads de React Bits
+
+- Se agrupó Web Threads en `src/components/animations/` para facilitar su reutilización y reemplazo futuro.
+- Se quitó la imagen del hero y se amplió el titular a todo el ancho disponible, con el contenido centrado.
+- Se integró el componente Web Threads de React Bits como fondo interactivo de ancho completo, con parámetros de movimiento, brillo y densidad moderados.
+- Se igualó la paleta de color a la demo oficial: violeta `#5227FF`, rosa `#FF9FFC` y núcleo blanco.
+- Tras revisar la captura de la demo, se corrigieron los valores de glow, spread, cantidad de hilos, velocidad, grosor, brillo y efectos para igualar su preset Aurora y evitar la sobreexposición.
+- Se aisló la selección del fondo en `src/components/site/hero-background.tsx` para permitir cambiar la variante desde un único módulo.
+- Se retiró del panel la carga de imagen principal. Web Threads reduce movimiento cuando el sistema solicita movimiento reducido.
+- Se alinearon las descripciones de las cinco etapas de metodología reservando una altura uniforme para sus títulos.
+
 Los cambios se agregan al inicio de esta lista. Fechas en formato YYYY-MM-DD.
+
+## 2026-12-18 — Servicios de interés administrables
+
+- Se confirmó que las opciones del formulario vienen de los servicios activos que se administran en el panel.
+- Se retiró la opción fija «Otro»; se puede agregar como un servicio desde el panel cuando se necesite.
+
+## 2026-12-17 — Estado de GoDaddy y base de datos al cierre de la sesión
+
+- Se consolidó la secuencia de hoy: el proyecto GoDaddy anterior se recreó para destrabar el pull y luego se sincronizó la configuración TLS de MySQL.
+- La vista previa pasó de `PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED` a `ER_NO_SUCH_TABLE` en `site_content`, confirmando que la conexión funciona y que faltan las migraciones.
+- Se actualizó la guía para ejecutar los cuatro SQL de `database/migrations/` desde **Database → SQL editor**, en orden y sin importar un volcado local.
+- Queda pendiente aplicar el esquema y encontrar una forma segura de inicializar el administrador en la base privada de GoDaddy.
+- Se corrigieron las instrucciones para dejar claro que GoDaddy inyecta las cinco variables `DB_*`; `DB_SSL=true` y `SESSION_SECRET` requieren configuración de la app.
+
+## 2026-12-17 — Diagnóstico de esquema pendiente en MySQL de GoDaddy
+
+- El error `ER_NO_SUCH_TABLE` para `site_content` confirma que la app ya llega al servidor MySQL; la base aún no tiene aplicado el esquema.
+- Se documentó aplicar las cuatro migraciones versionadas desde **Database → SQL editor** en GoDaddy y después inicializar el administrador. No hace falta importar una copia completa de la base local.
+- Preview y Publish comparten la misma base administrada; las migraciones aplicadas desde la vista previa también están presentes al publicar.
 
 ## 2026-12-17 — TLS en la conexión MySQL de GoDaddy
 

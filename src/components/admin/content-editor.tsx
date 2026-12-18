@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { saveHeroImageAction, removeHeroImageAction } from "@/features/admin/image-actions";
 import { saveSiteContentAction } from "@/features/admin/content-actions";
 import type { SiteContent } from "@/content/site-content";
 
@@ -44,33 +42,6 @@ function GroupTitle({ number, title, description }: { number: string; title: str
 export function ContentEditor({ content }: { content: SiteContent }) {
   return (
     <>
-      <section id="imagen" className="scroll-mt-8 rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
-        <GroupTitle number="A / Imagen" title="Imagen principal" description="En local se guarda dentro del proyecto. En GoDaddy, revisa la persistencia del almacenamiento tras desplegar." />
-        <div className="grid gap-6 md:grid-cols-[1fr_1.2fr] md:items-center">
-          <div className="relative aspect-[1.5] overflow-hidden rounded-2xl bg-[#f4f4f4]">
-            {content.hero.imagePath ? (
-              <Image src={content.hero.imagePath} alt="Imagen principal actual" fill unoptimized sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
-            ) : (
-              <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-[#666666]">Aún no hay una imagen cargada</div>
-            )}
-          </div>
-          <div>
-            <form action={saveHeroImageAction} className="grid gap-4">
-              <label className="grid gap-2 text-sm font-medium">
-                Subir imagen (JPG, PNG o WebP; máximo 5 MB)
-                <input name="heroImage" type="file" accept="image/jpeg,image/png,image/webp" required className="block w-full text-sm file:mr-4 file:rounded-full file:border-0 file:bg-[#111111] file:px-4 file:py-2.5 file:font-medium file:text-white" />
-              </label>
-              <button className="min-h-11 justify-self-start rounded-full bg-[#111111] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#333333]">Guardar imagen</button>
-            </form>
-            {content.hero.imagePath && (
-              <form action={removeHeroImageAction} className="mt-3">
-                <button className="text-sm text-[#666666] underline underline-offset-4 hover:text-red-700">Quitar imagen</button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-
       <form action={saveSiteContentAction} className="grid gap-6">
         <section id="contenido" className="scroll-mt-8 rounded-3xl border border-black/10 bg-white p-6 sm:p-8">
           <GroupTitle number="B / Contenido" title="Presentación y secciones" description="Edita los textos publicados. El nombre, el eslogan y el posicionamiento de marca se mantienen según la guía aprobada." />

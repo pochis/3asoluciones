@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { InboxLink } from "@/components/admin/inbox-link";
+import { AdminToaster } from "@/components/admin/admin-toasts";
 import { logoutAction } from "@/features/admin/auth-actions";
 import { getContactMessageStats } from "@/features/contact/repository";
 import { requireAdminSession } from "@/lib/admin-session";
@@ -28,6 +29,7 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
         </div>
       </header>
       {children}
+      <AdminToaster />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { brand } from "@/content/site-content";
 
 const navigation = [
@@ -12,8 +13,8 @@ export function SiteHeader() {
     <header className="border-b border-white/10 bg-[#111111] text-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 px-5 py-5 sm:px-8 lg:px-12">
         <a href="#inicio" className="flex min-w-0 items-center gap-3" aria-label={`${brand.name}, inicio`}>
-          <span className="grid size-10 shrink-0 place-items-center rounded-full border border-[#d7ff5f]/50 text-sm font-semibold tracking-[-0.08em] text-[#d7ff5f]">
-            3A
+          <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-[#d7ff5f]/50 bg-[#0b0b0b]">
+            <Image src="/brand/3a-logo-lime-glow.png" alt="" aria-hidden="true" width={36} height={21} className="h-auto w-9" />
           </span>
           <span className="truncate text-sm font-semibold tracking-tight">{brand.name}</span>
         </a>

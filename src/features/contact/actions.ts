@@ -19,7 +19,7 @@ export type ContactFormState = {
   message: string;
 };
 
-const contactSuccessMessage = "¡Gracias por contactar a 3A Software Solutions!\n\nHemos recibido tu solicitud y nos pondremos en contacto contigo lo antes posible para conocer más sobre tu proyecto y ayudarte a encontrar la mejor solución.";
+const contactSuccessMessage = "¡Gracias por contactar a 3Asoluciones!\n\nHemos recibido tu solicitud y nos pondremos en contacto contigo lo antes posible para conocer más sobre tu proyecto y ayudarte a encontrar la mejor solución.";
 
 export async function submitContactAction(
   _previousState: ContactFormState,

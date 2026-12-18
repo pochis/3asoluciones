@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getContactMessagesPage } from "@/features/contact/repository";
 import { isDatabaseConfigured } from "@/lib/database";
 import { InboxTable } from "@/components/admin/inbox-table";
+import { AdminActionToast } from "@/components/admin/admin-toasts";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -11,6 +12,14 @@ function one(value: string | string[] | undefined) {
 
 export default async function InboxPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
+  const notice = one(params.notice);
+  const actionError = one(params.error);
+  const eventId = one(params.toastId);
+  const toastMessage = notice === "message-read"
+    ? "Solicitud marcada como leída."
+    : actionError === "message"
+      ? "No se pudo actualizar la solicitud."
+      : "";
   const statusValue = one(params.status);
   const sortValue = one(params.sort);
   const directionValue = one(params.direction);
@@ -35,6 +44,7 @@ export default async function InboxPage({ searchParams }: { searchParams: Search
 
   return (
     <main className="mx-auto max-w-7xl px-5 py-8 sm:px-8 sm:py-12 lg:px-12">
+      <AdminActionToast message={toastMessage} variant={actionError ? "error" : "success"} eventId={eventId} clearParams={["notice", "error"]} />
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
           <Link href="/admin" className="text-sm text-[#666666] underline underline-offset-4">← Volver al panel</Link>
